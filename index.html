@@ -9,87 +9,253 @@
 <meta property="og:description" content="Senior Principal Software Engineer, C#/.NET and WPF. Ventura County, CA.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://antonioamartinez.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23153a5c'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='%23fff' text-anchor='middle'%3EAM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23173f66'/%3E%3Cpath d='M6 26V6h20v20z' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='12' font-weight='700' fill='%23fff' text-anchor='middle'%3EAM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #ffffff;
-  --fg: #16191f;
-  --muted: #4f5866;
-  --rule: #e2e5ea;
-  --accent: #1d5c96;
-  --tag-bg: #eef3f8;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --bg: #f6f7f4;
+  --sheet: #ffffff;
+  --fg: #15191e;
+  --muted: #535c68;
+  --faint: #8a929c;
+  --rule: #d9dde2;
+  --line: #15191e;
+  --grid: rgba(23, 63, 102, .055);
+  --accent: #1b5a92;
+  --accent-soft: #e7eef6;
+  --warn: #a6460f;
+  --warn-soft: #fbeee4;
+  --ok: #2f6b3a;
+  --hl: #fff2b8;
+  --code-bg: #f1f3f6;
+  --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #111418; --fg: #e8ebef; --muted: #a3acb8; --rule: #2a3039; --accent: #7db4e6; --tag-bg: #1b232d; color-scheme: dark; }
+  :root:not([data-theme="light"]) {
+    --bg: #0d141c; --sheet: #111a24; --fg: #e6eaef; --muted: #a2adba; --faint: #6f7b89;
+    --rule: #26313d; --line: #c9d2dc; --grid: rgba(125, 180, 230, .06);
+    --accent: #84b8e8; --accent-soft: #17283a; --warn: #f0a46c; --warn-soft: #33241a; --ok: #8fcf98;
+    --hl: #4a4216; --code-bg: #0b121a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d141c; --sheet: #111a24; --fg: #e6eaef; --muted: #a2adba; --faint: #6f7b89;
+  --rule: #26313d; --line: #c9d2dc; --grid: rgba(125, 180, 230, .06);
+  --accent: #84b8e8; --accent-soft: #17283a; --warn: #f0a46c; --warn-soft: #33241a; --ok: #8fcf98;
+  --hl: #4a4216; --code-bg: #0b121a; color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 var(--font); }
-.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+body {
+  margin: 0; color: var(--fg); font: 17px/1.6 var(--font);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.sheet {
+  max-width: 920px; margin: 32px auto; background: var(--sheet);
+  border: 1.5px solid var(--line); outline: 1px solid var(--line); outline-offset: 5px;
+  position: relative;
+}
+.pad { padding: 0 40px; }
 a { color: var(--accent); text-underline-offset: 3px; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--mono); }
+.label { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
 
-header { padding: 56px 0 32px; border-bottom: 1px solid var(--rule); }
-h1 { font-size: 40px; line-height: 1.15; letter-spacing: -0.02em; margin: 0; }
+/* Header: the drawing's title block */
+header { padding-top: 40px; }
+.top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+h1 { font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; margin: 6px 0 0; font-weight: 700; }
 .role { font-size: 21px; font-weight: 600; margin: 8px 0 0; }
-.where { font-size: 17px; color: var(--muted); margin: 4px 0 0; }
-.identity { margin: 20px 0 0; max-width: 62ch; }
-.links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 20px 0 0; padding: 0; list-style: none; font-weight: 600; }
+.identity { margin: 18px 0 0; max-width: 64ch; }
+.theme-btn {
+  font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); background: transparent; border: 1px solid var(--rule);
+  padding: 6px 10px; cursor: pointer; white-space: nowrap;
+}
+.theme-btn:hover { color: var(--fg); border-color: var(--line); }
+.titleblock {
+  margin: 28px 0 0; display: grid; grid-template-columns: 1.3fr 1fr 1fr 0.9fr;
+  border-top: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line);
+}
+.titleblock > div { padding: 10px 14px 12px; border-left: 1px solid var(--rule); }
+.titleblock > div:first-child { border-left: 0; padding-left: 0; }
+.titleblock .val { display: block; font-weight: 600; font-size: 16px; line-height: 1.35; margin-top: 2px; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin: 0; padding: 16px 0 28px; list-style: none; font-weight: 600; }
+.copy {
+  font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .08em;
+  margin-left: 6px; padding: 2px 6px; border: 1px solid var(--rule); background: transparent;
+  color: var(--muted); cursor: pointer; vertical-align: 2px;
+}
+.copy:hover { color: var(--fg); border-color: var(--line); }
 
-main { padding: 8px 0 24px; }
-section { padding: 32px 0; border-bottom: 1px solid var(--rule); }
-section:last-of-type { border-bottom: 0; }
-h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 0 0 20px; }
-h3 { font-size: 19px; line-height: 1.3; margin: 0; }
+/* Sections */
+section { padding: 36px 0; border-top: 1.5px solid var(--line); }
+.sec-head { display: flex; align-items: baseline; gap: 14px; margin: 0 0 22px; }
+h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .12em; margin: 0; font-weight: 700; }
+.sec-head .label { margin-left: auto; }
+h3 { font-size: 19px; line-height: 1.3; margin: 0; font-weight: 600; }
 
-.job + .job { margin-top: 28px; }
+.job + .job { margin-top: 30px; }
 .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; align-items: baseline; }
-.dates { color: var(--muted); font-size: 15px; white-space: nowrap; }
+.dates { color: var(--muted); font: 14px var(--mono); white-space: nowrap; }
 .org { color: var(--muted); margin: 2px 0 0; }
 ul.points { margin: 12px 0 0; padding-left: 20px; }
 ul.points li + li { margin-top: 6px; }
+.metric { font-family: var(--mono); font-weight: 500; background: var(--accent-soft); padding: 0 4px; white-space: nowrap; }
 
-.project + .project { margin-top: 24px; padding-top: 24px; border-top: 1px dashed var(--rule); }
-.project h3 a { text-decoration: none; }
+/* Live demo */
+.demo-intro { margin: 0 0 20px; max-width: 70ch; }
+.demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); border: 1px solid var(--line); }
+.win { border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+.win-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 10px; border-bottom: 1px solid var(--line); background: var(--code-bg);
+  font: 12px var(--mono); color: var(--muted);
+}
+.win-bar .dots::before { content: "_ \25A1 \00D7"; letter-spacing: .5em; }
+.win-body { padding: 16px; }
+.onhand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.onhand strong { font-size: 26px; font-family: var(--mono); font-weight: 500; }
+.badge { font-size: 13px; font-weight: 600; color: var(--warn); background: var(--warn-soft); padding: 2px 8px; }
+.badge[hidden] { display: none; }
+.item-meta { margin: 2px 0 14px; font-size: 14px; color: var(--muted); }
+.fields { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; }
+.field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.field input {
+  width: 100%; font: 15px var(--mono); padding: 6px 8px; color: var(--fg); background: var(--sheet);
+  border: 1px solid var(--faint); border-radius: 0;
+}
+.field input[aria-invalid="true"] { border-color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
+.err { min-height: 20px; margin: 6px 0 0; font-size: 13px; color: var(--warn); }
+.btns { display: flex; gap: 10px; margin-top: 4px; }
+.btns button {
+  font: 600 14px var(--font); padding: 7px 18px; cursor: pointer;
+  background: var(--accent); color: var(--sheet); border: 1px solid var(--accent);
+}
+.btns button:disabled { background: transparent; color: var(--faint); border-color: var(--rule); cursor: not-allowed; }
+.moves { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+.moves th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); padding: 4px 6px 4px 0; }
+.moves td { border-bottom: 1px solid var(--rule); padding: 4px 6px 4px 0; font-family: var(--mono); }
+.moves td.num { text-align: right; }
+.moves tr.fresh td { background: var(--hl); }
+
+.inspect { display: flex; flex-direction: column; min-width: 0; }
+.tabs { display: flex; border-bottom: 1px solid var(--line); }
+.tabs span { font: 12px var(--mono); color: var(--muted); padding: 6px 10px; border-right: 1px solid var(--rule); background: var(--code-bg); }
+pre.xaml { margin: 0; padding: 12px 0; overflow-x: auto; font: 12.5px/1.65 var(--mono); background: var(--code-bg); border-bottom: 1px solid var(--line); }
+pre.xaml span.ln { display: block; padding: 0 14px; white-space: pre; transition: background-color .6s ease; }
+pre.xaml span.ln.on { background: var(--hl); transition: none; }
+.t { color: var(--accent); }
+.b { color: var(--warn); }
+.log-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px 0; }
+.log-head button { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; background: none; border: 0; color: var(--muted); cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+ol.log { list-style: none; margin: 6px 0 0; padding: 0 14px 14px; font: 12.5px/1.6 var(--mono); max-height: 190px; overflow-y: auto; }
+ol.log li { color: var(--muted); }
+ol.log li:first-child { color: var(--fg); }
+ol.log .ev { color: var(--accent); }
+ol.log .no { color: var(--warn); }
+.demo-note { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+
+/* Projects */
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.project { padding: 20px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); position: relative; transition: background-color .15s; }
+.project:hover { background: var(--accent-soft); }
+.project.wide { grid-column: span 2; }
+.project h3 a { text-decoration: none; color: var(--fg); }
+.project h3 a::after { content: " \2197"; color: var(--accent); font-size: .85em; }
 .project h3 a:hover { text-decoration: underline; }
-.project p { margin: 6px 0 0; }
-.stack { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin: 8px 0 0; }
+.project p { margin: 6px 0 0; font-size: 16px; }
+.stack { font: 12.5px var(--mono); color: var(--muted); margin: 10px 0 0; }
+.kind { position: absolute; top: 22px; right: 20px; }
 
-.skills { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; }
+figure.bars { margin: 14px 0 0; }
+figure.bars figcaption { font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
+.bar { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 3.6em; align-items: center; gap: 8px; font-size: 13px; }
+.bar + .bar { margin-top: 5px; }
+.bar .name { color: var(--muted); }
+.bar .track { height: 10px; border: 1px solid var(--rule); background: var(--sheet); }
+.bar .fill { display: block; height: 100%; width: 0; background: var(--faint); transition: width .9s cubic-bezier(.2,.7,.2,1); }
+.bar.mine .fill { background: var(--accent); }
+.bar.mine .name, .bar.mine .v { color: var(--fg); font-weight: 600; }
+.bar .v { font-family: var(--mono); text-align: right; }
+.bars.drawn .fill { width: var(--w); }
+
+/* Skills, education */
+.skills { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 10px 28px; }
 .skills dt { font-weight: 600; }
 .skills dd { margin: 0; color: var(--muted); }
-
 .edu + .edu { margin-top: 16px; }
 .edu p { margin: 2px 0 0; color: var(--muted); }
 
-footer { padding: 24px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule); }
+footer {
+  display: grid; grid-template-columns: 1fr auto auto; border-top: 1.5px solid var(--line);
+  font-size: 14px; color: var(--muted);
+}
+footer > div { padding: 10px 14px; border-left: 1px solid var(--rule); }
+footer > div:first-child { border-left: 0; padding-left: 40px; }
+footer > div:last-child { padding-right: 40px; }
 
-@media (max-width: 560px) {
+@media (max-width: 760px) {
+  .sheet { margin: 0; border: 0; outline: 0; }
+  .pad { padding: 0 18px; }
   body { font-size: 16px; }
-  header { padding-top: 36px; }
-  h1 { font-size: 32px; }
+  header { padding-top: 28px; }
+  h1 { font-size: 34px; }
   .role { font-size: 19px; }
+  .titleblock { grid-template-columns: 1fr 1fr; }
+  .titleblock > div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .titleblock > div:nth-child(-n+2) { border-top: 0; }
+  .titleblock > div:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--rule); }
+  .demo { grid-template-columns: 1fr; }
+  .win { border-right: 0; border-bottom: 1px solid var(--line); }
+  .projects { grid-template-columns: 1fr; }
+  .project.wide { grid-column: auto; }
+  .kind { position: static; display: block; margin-bottom: 4px; }
   .skills { grid-template-columns: 1fr; gap: 2px; }
   .skills dd { margin-bottom: 10px; }
+  footer { grid-template-columns: 1fr; }
+  footer > div, footer > div:first-child, footer > div:last-child { padding: 8px 18px; border-left: 0; border-top: 1px solid var(--rule); }
+  footer > div:first-child { border-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
 }
 @media print {
-  header { padding-top: 0; }
-  a { color: inherit; }
+  body { background: none; }
+  .sheet { margin: 0; outline: 0; }
+  .theme-btn, .copy, #demo { display: none; }
+  .bars .fill { width: var(--w); }
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <h1>Antonio Martinez</h1>
+<div class="sheet">
+<header class="pad">
+  <div class="top">
+    <div>
+      <span class="label">Software engineer · résumé and work</span>
+      <h1>Antonio Martinez</h1>
+    </div>
+    <button class="theme-btn" id="theme" type="button" aria-label="Switch color theme">Dark</button>
+  </div>
   <p class="role">Senior Principal Software Engineer, C#/.NET and WPF</p>
-  <p class="where">Northrop Grumman · Ventura County, CA (Los Angeles area)</p>
   <p class="identity">I build large C#/.NET desktop applications for defense software: WPF and MVVM front ends, backend libraries other teams reuse, and the data layer underneath. Ten years in, I'm now the specialist several teams go to for two shared subsystems.</p>
+  <div class="titleblock">
+    <div><span class="label">Employer</span><span class="val">Northrop Grumman</span></div>
+    <div><span class="label">Location</span><span class="val">Ventura County, CA<br>(Los Angeles area)</span></div>
+    <div><span class="label">Core stack</span><span class="val">C#, .NET, WPF, SQL</span></div>
+    <div><span class="label">Experience</span><span class="val">10 years</span></div>
+  </div>
   <ul class="links">
-    <li><a href="mailto:antonio.martinez.dev@gmail.com">antonio.martinez.dev@gmail.com</a></li>
+    <li><a href="mailto:antonio.martinez.dev@gmail.com">antonio.martinez.dev@gmail.com</a><button class="copy" type="button" data-copy="antonio.martinez.dev@gmail.com">Copy</button></li>
     <li><a href="https://www.linkedin.com/in/antonioamartinez/" target="_blank" rel="noopener">LinkedIn</a></li>
     <li><a href="https://github.com/antonioamartinez" target="_blank" rel="noopener">GitHub</a></li>
     <li><a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
@@ -97,8 +263,8 @@ footer { padding: 24px 0 48px; color: var(--muted); font-size: 14px; border-top:
 </header>
 
 <main>
-  <section aria-labelledby="exp-h">
-    <h2 id="exp-h">Experience</h2>
+  <section class="pad" aria-labelledby="exp-h">
+    <div class="sec-head"><h2 id="exp-h">Experience</h2><span class="label">2016 to present</span></div>
     <article class="job">
       <div class="job-head"><h3>Senior Principal Software Engineer</h3><span class="dates">May 2025 to present</span></div>
       <p class="org">Northrop Grumman · Camarillo, CA</p>
@@ -115,47 +281,114 @@ footer { padding: 24px 0 48px; color: var(--muted); font-size: 14px; border-top:
       <div class="job-head"><h3>Senior Software Engineer</h3><span class="dates">Jun 2016 to 2025</span></div>
       <p class="org">NAVAIR (Naval Air Systems Command) · Point Mugu, CA</p>
       <ul class="points">
-        <li>Cut an application's processing run from 16 hours to 7 minutes by refactoring and tuning the slow paths.</li>
-        <li>Reduced database query times by 40% through SQL tuning and Entity Framework optimization.</li>
-        <li>Designed WPF interfaces that cut task completion time by 20%.</li>
+        <li>Cut an application's processing run from <span class="metric">16 hours to 7 minutes</span> by refactoring and tuning the slow paths.</li>
+        <li>Reduced database query times by <span class="metric">40%</span> through SQL tuning and Entity Framework optimization.</li>
+        <li>Designed WPF interfaces that cut task completion time by <span class="metric">20%</span>.</li>
         <li>Built a proof of concept for a system upgrade in three months, which moved up project approval and the implementation schedule.</li>
-        <li>Mentored four junior developers on .NET practices, coding standards and continuous integration; their defect rates dropped 30%.</li>
+        <li>Mentored four junior developers on .NET practices, coding standards and continuous integration; their defect rates dropped <span class="metric">30%</span>.</li>
         <li>Promoted to senior developer within five years. Led Agile sprints with engineers, analysts and product owners.</li>
       </ul>
     </article>
   </section>
 
-  <section aria-labelledby="proj-h">
-    <h2 id="proj-h">Projects</h2>
-    <article class="project">
-      <h3><a href="https://github.com/antonioamartinez/stockroom" target="_blank" rel="noopener">stockroom</a></h3>
-      <p>A WPF inventory app that shows how I structure MVVM: hand-written commands, validation, navigation and dependency injection, with no code-behind anywhere. CI builds and tests on Windows and Ubuntu; the Ubuntu run proves nothing below the views depends on WPF.</p>
-      <p class="stack">C# · .NET 10 · WPF · MVVM · xUnit · GitHub Actions</p>
-    </article>
-    <article class="project">
-      <h3><a href="https://github.com/antonioamartinez/tally" target="_blank" rel="noopener">tally</a></h3>
-      <p>An expense claims app with a JSON API and a server-rendered UI on the same services. Business rules return errors as values, money is stored as integer minor units, and 22 integration tests run against real SQLite and PostgreSQL.</p>
-      <p class="stack">ASP.NET Core · .NET 10 · EF Core · PostgreSQL · SQLite · Docker</p>
-    </article>
-    <article class="project">
-      <h3><a href="https://github.com/antonioamartinez/docqa" target="_blank" rel="noopener">docqa</a></h3>
-      <p>A question answering service that answers only from its documents, cites every sentence, and refuses when the documents don't cover the question. An optional cross-encoder reranker raised top-1 retrieval on a hard set of paraphrased questions from 79% to 92%. An evaluation set runs in CI and can fail the build.</p>
-      <p class="stack">Python · FastAPI · BM25 and LSA retrieval · cross-encoder reranking · Claude · Docker</p>
-    </article>
-    <article class="project">
-      <h3><a href="https://github.com/antonioamartinez/panel" target="_blank" rel="noopener">panel</a></h3>
-      <p>A multi-agent pipeline that plans, drafts and judges a cited technical brief, built around failure handling: timeouts, errors, refusals and bad drafts are typed states the graph retries or escalates. With Claude as the judge it caught all 16 flawed drafts in a hand-labelled set, and a fault-injection suite recovers in 16 of 16 scenarios with no fabricated text reaching the output.</p>
-      <p class="stack">Python · LangGraph · Claude · Pydantic · pytest · Docker</p>
-    </article>
-    <article class="project">
-      <h3><a href="https://github.com/antonioamartinez/errand" target="_blank" rel="noopener">errand</a></h3>
-      <p>A browser agent that drives headless Chromium one typed action at a time and only reports success when it can quote proof from the page. A guard keeps it on allowed sites and away from password and card fields. With Claude it passed 13 of 13 tasks on the bundled practice sites in one evaluation run.</p>
-      <p class="stack">Python · Playwright · Chromium · Claude · Pydantic · Docker</p>
-    </article>
+  <section class="pad" id="demo" aria-labelledby="demo-h">
+    <div class="sec-head"><h2 id="demo-h">Try it: MVVM, live</h2><span class="label">Interactive</span></div>
+    <p class="demo-intro">This is the stock panel from <a href="https://github.com/antonioamartinez/stockroom" target="_blank" rel="noopener">stockroom</a>, my WPF app, with its view model ported line for line to the browser. Type a quantity and a reason, then receive or issue stock. The XAML on the right lights up as each binding fires, and the log shows the events WPF would see.</p>
+
+    <div class="demo">
+      <div class="win">
+        <div class="win-bar"><span>StockPanelView</span><span class="dots" aria-hidden="true"></span></div>
+        <div class="win-body">
+          <div class="onhand" aria-live="polite">
+            <strong id="qoh">14</strong><span>on hand</span>
+            <span class="badge" id="low" hidden>At or below reorder level</span>
+          </div>
+          <p class="item-meta">Hex bolt, M8 x 30 · reorder level <span class="mono">10</span></p>
+          <div class="fields">
+            <div class="field">
+              <label for="qty">Quantity</label>
+              <input id="qty" inputmode="numeric" autocomplete="off" aria-describedby="qty-err">
+            </div>
+            <div class="field">
+              <label for="reason">Reason</label>
+              <input id="reason" autocomplete="off" placeholder="e.g. Line 3 build">
+            </div>
+          </div>
+          <p class="err" id="qty-err" role="alert"></p>
+          <div class="btns">
+            <button id="receive" type="button">Receive</button>
+            <button id="issue" type="button">Issue</button>
+          </div>
+          <table class="moves" aria-label="Stock movements">
+            <thead><tr><th>When</th><th class="num">Change</th><th>Reason</th></tr></thead>
+            <tbody id="moves"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="inspect">
+        <div class="tabs"><span>StockPanelView.xaml</span></div>
+<pre class="xaml" aria-label="XAML bindings"><span class="ln" data-k="QuantityOnHand">&lt;<span class="t">TextBlock</span> Text="<span class="b">{Binding QuantityOnHand}</span>"/&gt;</span><span class="ln" data-k="IsLowStock">&lt;<span class="t">TextBlock</span> Visibility="<span class="b">{Binding IsLowStock,</span></span><span class="ln" data-k="IsLowStock">    <span class="b">Converter={StaticResource BoolToVisibility}}</span>"/&gt;</span><span class="ln" data-k="Quantity">&lt;<span class="t">TextBox</span> Text="<span class="b">{Binding Quantity,</span></span><span class="ln" data-k="Quantity">    <span class="b">UpdateSourceTrigger=PropertyChanged}</span>"/&gt;</span><span class="ln" data-k="Reason">&lt;<span class="t">TextBox</span> Text="<span class="b">{Binding Reason,</span></span><span class="ln" data-k="Reason">    <span class="b">UpdateSourceTrigger=PropertyChanged}</span>"/&gt;</span><span class="ln" data-k="ReceiveCommand">&lt;<span class="t">Button</span> Content="Receive" Command="<span class="b">{Binding ReceiveCommand}</span>"/&gt;</span><span class="ln" data-k="IssueCommand">&lt;<span class="t">Button</span> Content="Issue" Command="<span class="b">{Binding IssueCommand}</span>"/&gt;</span><span class="ln" data-k="Movements">&lt;<span class="t">DataGrid</span> ItemsSource="<span class="b">{Binding Movements}</span>"/&gt;</span></pre>
+        <div class="log-head"><span class="label">Binding events</span><button type="button" id="reset">Reset</button></div>
+        <ol class="log" id="log" aria-live="off"></ol>
+      </div>
+    </div>
+    <p class="demo-note">Same rules as the C#: <span class="mono">CanAdjust()</span> needs a whole number above 0 and a reason, and the inventory service refuses to issue more than is on hand. Try issuing 20.</p>
   </section>
 
-  <section aria-labelledby="skills-h">
-    <h2 id="skills-h">Skills, and where I use them</h2>
+  <section class="pad" aria-labelledby="proj-h">
+    <div class="sec-head"><h2 id="proj-h">Projects</h2><span class="label">Public on GitHub</span></div>
+    <div class="projects">
+      <article class="project">
+        <span class="label kind">.NET desktop</span>
+        <h3><a href="https://github.com/antonioamartinez/stockroom" target="_blank" rel="noopener">stockroom</a></h3>
+        <p>A WPF inventory app that shows how I structure MVVM: hand-written commands, validation, navigation and dependency injection, with no code-behind anywhere. CI builds and tests on Windows and Ubuntu; the Ubuntu run proves nothing below the views depends on WPF.</p>
+        <p class="stack">C# · .NET 10 · WPF · MVVM · xUnit · GitHub Actions</p>
+      </article>
+      <article class="project">
+        <span class="label kind">.NET web</span>
+        <h3><a href="https://github.com/antonioamartinez/tally" target="_blank" rel="noopener">tally</a></h3>
+        <p>An expense claims app with a JSON API and a server-rendered UI on the same services. Business rules return errors as values, money is stored as integer minor units, and 22 integration tests run against real SQLite and PostgreSQL.</p>
+        <p class="stack">ASP.NET Core · .NET 10 · EF Core · PostgreSQL · SQLite · Docker</p>
+      </article>
+      <article class="project">
+        <span class="label kind">Retrieval</span>
+        <h3><a href="https://github.com/antonioamartinez/docqa" target="_blank" rel="noopener">docqa</a></h3>
+        <p>A question answering service that answers only from its documents, cites every sentence, and refuses when the documents don't cover the question. An evaluation set runs in CI and can fail the build.</p>
+        <figure class="bars">
+          <figcaption>Top-1 retrieval, hard paraphrased questions</figcaption>
+          <div class="bar"><span class="name">Hybrid search</span><span class="track"><span class="fill" style="--w:79%"></span></span><span class="v">79%</span></div>
+          <div class="bar mine"><span class="name">+ reranker</span><span class="track"><span class="fill" style="--w:92%"></span></span><span class="v">92%</span></div>
+        </figure>
+        <p class="stack">Python · FastAPI · BM25 and LSA retrieval · cross-encoder reranking · Claude · Docker</p>
+      </article>
+      <article class="project">
+        <span class="label kind">Agents</span>
+        <h3><a href="https://github.com/antonioamartinez/panel" target="_blank" rel="noopener">panel</a></h3>
+        <p>A multi-agent pipeline that plans, drafts and judges a cited technical brief. Timeouts, errors, refusals and bad drafts are typed states the graph retries or escalates; a fault-injection suite recovers in 16 of 16 scenarios with no fabricated text in the output.</p>
+        <figure class="bars">
+          <figcaption>Flawed drafts let through, of 16 (lower is better)</figcaption>
+          <div class="bar"><span class="name">Word-overlap judge</span><span class="track"><span class="fill" style="--w:31.25%"></span></span><span class="v">5</span></div>
+          <div class="bar mine"><span class="name">Claude judge</span><span class="track"><span class="fill" style="--w:0%"></span></span><span class="v">0</span></div>
+        </figure>
+        <p class="stack">Python · LangGraph · Claude · Pydantic · pytest · Docker</p>
+      </article>
+      <article class="project wide">
+        <span class="label kind">Browser agent</span>
+        <h3><a href="https://github.com/antonioamartinez/errand" target="_blank" rel="noopener">errand</a></h3>
+        <p>A browser agent that drives headless Chromium one typed action at a time and only reports success when it can quote proof from the page. A guard keeps it on allowed sites and away from password and card fields.</p>
+        <figure class="bars">
+          <figcaption>Tasks passed on the bundled practice sites, of 13 (one evaluation run)</figcaption>
+          <div class="bar"><span class="name">Keyword baseline</span><span class="track"><span class="fill" style="--w:76.9%"></span></span><span class="v">10</span></div>
+          <div class="bar mine"><span class="name">Claude</span><span class="track"><span class="fill" style="--w:100%"></span></span><span class="v">13</span></div>
+        </figure>
+        <p class="stack">Python · Playwright · Chromium · Claude · Pydantic · Docker</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="pad" aria-labelledby="skills-h">
+    <div class="sec-head"><h2 id="skills-h">Skills, and where I use them</h2></div>
     <dl class="skills">
       <dt>C#, .NET, WPF, MVVM</dt><dd>Daily at Northrop Grumman and NAVAIR since 2016; stockroom</dd>
       <dt>ASP.NET Core, EF Core, SQL</dt><dd>Query tuning at NAVAIR; tally (PostgreSQL, SQLite)</dd>
@@ -165,8 +398,8 @@ footer { padding: 24px 0 48px; color: var(--muted); font-size: 14px; border-top:
     </dl>
   </section>
 
-  <section aria-labelledby="edu-h">
-    <h2 id="edu-h">Education</h2>
+  <section class="pad" aria-labelledby="edu-h">
+    <div class="sec-head"><h2 id="edu-h">Education</h2></div>
     <div class="edu">
       <h3>Master's in Data Science, University of California, Berkeley</h3>
       <p>2025. Machine learning, data engineering, applied statistics.</p>
@@ -178,7 +411,211 @@ footer { padding: 24px 0 48px; color: var(--muted); font-size: 14px; border-top:
   </section>
 </main>
 
-<footer>Antonio Martinez · Updated December 2026</footer>
+<footer>
+  <div>Antonio Martinez · Ventura County, CA</div>
+  <div><span class="label">Sheet</span> 1 of 1</div>
+  <div><span class="label">Rev</span> Dec 2026</div>
+</footer>
 </div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Theme toggle: follows the system until clicked. */
+  var root = document.documentElement, themeBtn = document.getElementById("theme");
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var saved = store("theme");
+  if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+  function isDark() {
+    var t = root.getAttribute("data-theme");
+    return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function label() { themeBtn.textContent = isDark() ? "Light" : "Dark"; }
+  themeBtn.addEventListener("click", function () {
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next); store("theme", next); label();
+  });
+  label();
+
+  /* Copy email */
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, function () {});
+    });
+  });
+
+  /* Eval bars draw when scrolled into view. */
+  var figs = document.querySelectorAll(".bars");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("drawn"); io.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    figs.forEach(function (f) { io.observe(f); });
+  } else { figs.forEach(function (f) { f.classList.add("drawn"); }); }
+
+  /* ---- MVVM port of Stockroom.Presentation ---- */
+
+  // Mvvm/ObservableObject
+  function ObservableObject() { this._handlers = []; }
+  ObservableObject.prototype.onPropertyChanged = function (h) { this._handlers.push(h); };
+  ObservableObject.prototype.raise = function (name) { this._handlers.forEach(function (h) { h(name); }); };
+  ObservableObject.prototype.setProperty = function (field, value, name) {
+    if (this[field] === value) return false;
+    this[field] = value; this.raise(name); return true;
+  };
+
+  // Mvvm/RelayCommand
+  function RelayCommand(name, execute, canExecute) {
+    this.name = name; this._execute = execute; this._canExecute = canExecute;
+    this._listeners = []; this._last = canExecute();
+  }
+  RelayCommand.prototype.canExecute = function () { return this._canExecute(); };
+  RelayCommand.prototype.execute = function () { if (this.canExecute()) this._execute(); };
+  RelayCommand.prototype.onCanExecuteChanged = function (h) { this._listeners.push(h); };
+  RelayCommand.prototype.raiseCanExecuteChanged = function () {
+    var now = this.canExecute(), changed = now !== this._last; this._last = now;
+    var self = this; this._listeners.forEach(function (h) { h(self, now, changed); });
+  };
+
+  // InputParsing.TryParseWholeNumber
+  function tryParseWholeNumber(text) { var s = String(text).trim(); return /^\d{1,9}$/.test(s) ? parseInt(s, 10) : null; }
+
+  // Services/InventoryService.AdjustStockAsync (in memory)
+  var REORDER_LEVEL = 10, START = 14;
+  function adjustStock(onHand, change) {
+    if (onHand + change < 0) return { ok: false, error: "Only " + onHand + " on hand, so " + (-change) + " cannot be issued." };
+    return { ok: true, value: onHand + change };
+  }
+
+  // ViewModels/StockAdjustmentViewModel
+  function StockAdjustmentViewModel() {
+    ObservableObject.call(this);
+    var vm = this;
+    this._quantityOnHand = START; this._quantity = ""; this._reason = ""; this.errors = {};
+    this.movements = [{ when: stamp(), change: START, reason: "Opening balance" }];
+    this.ReceiveCommand = new RelayCommand("ReceiveCommand", function () { vm.adjust(+1); }, function () { return vm.canAdjust(); });
+    this.IssueCommand = new RelayCommand("IssueCommand", function () { vm.adjust(-1); }, function () { return vm.canAdjust(); });
+  }
+  StockAdjustmentViewModel.prototype = Object.create(ObservableObject.prototype);
+  Object.defineProperties(StockAdjustmentViewModel.prototype, {
+    QuantityOnHand: {
+      get: function () { return this._quantityOnHand; },
+      set: function (v) { if (this.setProperty("_quantityOnHand", v, "QuantityOnHand")) this.raise("IsLowStock"); }
+    },
+    IsLowStock: { get: function () { return this._quantityOnHand <= REORDER_LEVEL; } },
+    Quantity: {
+      get: function () { return this._quantity; },
+      set: function (v) {
+        if (this.setProperty("_quantity", v, "Quantity")) {
+          this.setError("Quantity", validateQuantity(v));
+          this.refreshCommands();
+        }
+      }
+    },
+    Reason: {
+      get: function () { return this._reason; },
+      set: function (v) { if (this.setProperty("_reason", v, "Reason")) this.refreshCommands(); }
+    }
+  });
+  function validateQuantity(text) {
+    var n = tryParseWholeNumber(text);
+    return (String(text).trim() === "" || (n !== null && n > 0)) ? null : "Enter a whole number above 0.";
+  }
+  StockAdjustmentViewModel.prototype.setError = function (prop, msg) {
+    if ((this.errors[prop] || null) === msg) return;
+    this.errors[prop] = msg; this.raise("ErrorsChanged:" + prop);
+  };
+  StockAdjustmentViewModel.prototype.canAdjust = function () {
+    var n = tryParseWholeNumber(this._quantity);
+    return n !== null && n > 0 && this._reason.trim() !== "";
+  };
+  StockAdjustmentViewModel.prototype.adjust = function (direction) {
+    var q = tryParseWholeNumber(this._quantity); if (q === null) return;
+    var r = adjustStock(this._quantityOnHand, direction * q);
+    if (!r.ok) { this.setError("Quantity", r.error); return; }
+    this.QuantityOnHand = r.value;
+    this.movements.unshift({ when: stamp(), change: direction * q, reason: this._reason.trim(), fresh: true });
+    this.raise("Movements");
+    this.Quantity = ""; this.Reason = "";
+  };
+  StockAdjustmentViewModel.prototype.refreshCommands = function () {
+    this.ReceiveCommand.raiseCanExecuteChanged(); this.IssueCommand.raiseCanExecuteChanged();
+  };
+  function stamp() { var d = new Date(); return d.toTimeString().slice(0, 8); }
+
+  /* ---- The "view": a tiny binder playing the part of WPF ---- */
+  var $ = function (id) { return document.getElementById(id); };
+  var els = { qoh: $("qoh"), low: $("low"), qty: $("qty"), reason: $("reason"), err: $("qty-err"),
+              receive: $("receive"), issue: $("issue"), moves: $("moves"), log: $("log") };
+  var lines = document.querySelectorAll("pre.xaml .ln");
+  var vm;
+
+  function flash(key) {
+    lines.forEach(function (l) {
+      if (l.dataset.k !== key) return;
+      l.classList.remove("on"); void l.offsetWidth; l.classList.add("on");
+      setTimeout(function () { l.classList.remove("on"); }, 700);
+    });
+  }
+  function log(html) {
+    var li = document.createElement("li"); li.innerHTML = html;
+    els.log.insertBefore(li, els.log.firstChild);
+    while (els.log.children.length > 40) els.log.removeChild(els.log.lastChild);
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function renderMoves() {
+    els.moves.innerHTML = vm.movements.slice(0, 5).map(function (m) {
+      var ch = m.change > 0 ? "+" + m.change : String(m.change);
+      return '<tr' + (m.fresh ? ' class="fresh"' : '') + '><td>' + m.when + '</td><td class="num">' + ch + '</td><td>' + esc(m.reason) + '</td></tr>';
+    }).join("");
+    vm.movements.forEach(function (m) { m.fresh = false; });
+  }
+  function renderCommand(btn, cmd) { btn.disabled = !cmd.canExecute(); }
+
+  function bind() {
+    vm = new StockAdjustmentViewModel();
+    els.qty.value = ""; els.reason.value = ""; els.log.innerHTML = "";
+    els.qoh.textContent = vm.QuantityOnHand; els.low.hidden = !vm.IsLowStock;
+    els.err.textContent = ""; els.qty.removeAttribute("aria-invalid");
+    renderCommand(els.receive, vm.ReceiveCommand); renderCommand(els.issue, vm.IssueCommand);
+    renderMoves();
+
+    vm.onPropertyChanged(function (name) {
+      if (name.indexOf("ErrorsChanged:") === 0) {
+        var p = name.slice(14), msg = vm.errors[p];
+        els.err.textContent = msg || "";
+        if (msg) els.qty.setAttribute("aria-invalid", "true"); else els.qty.removeAttribute("aria-invalid");
+        log('<span class="' + (msg ? "no" : "ev") + '">ErrorsChanged</span>: ' + p + (msg ? ' "' + esc(msg) + '"' : " (cleared)"));
+        flash(p); return;
+      }
+      log('<span class="ev">PropertyChanged</span>: ' + name);
+      flash(name);
+      if (name === "QuantityOnHand") els.qoh.textContent = vm.QuantityOnHand;
+      if (name === "IsLowStock") els.low.hidden = !vm.IsLowStock;
+      if (name === "Quantity" && els.qty.value !== vm.Quantity) els.qty.value = vm.Quantity;
+      if (name === "Reason" && els.reason.value !== vm.Reason) els.reason.value = vm.Reason;
+      if (name === "Movements") renderMoves();
+    });
+    [[vm.ReceiveCommand, els.receive], [vm.IssueCommand, els.issue]].forEach(function (pair) {
+      pair[0].onCanExecuteChanged(function (cmd, now, changed) {
+        renderCommand(pair[1], cmd);
+        if (changed) { log(cmd.name + '.CanExecuteChanged → <span class="' + (now ? "ev" : "no") + '">' + now + '</span>'); flash(cmd.name); }
+      });
+    });
+    log("DataContext = new StockAdjustmentViewModel(item)");
+  }
+
+  // Two-way bindings, UpdateSourceTrigger=PropertyChanged
+  els.qty.addEventListener("input", function () { vm.Quantity = els.qty.value; });
+  els.reason.addEventListener("input", function () { vm.Reason = els.reason.value; });
+  els.receive.addEventListener("click", function () { flash("ReceiveCommand"); log("ReceiveCommand.Execute()"); vm.ReceiveCommand.execute(); });
+  els.issue.addEventListener("click", function () { flash("IssueCommand"); log("IssueCommand.Execute()"); vm.IssueCommand.execute(); });
+  $("reset").addEventListener("click", bind);
+  bind();
+})();
+</script>
 </body>
 </html>
