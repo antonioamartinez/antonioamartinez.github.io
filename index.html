@@ -162,6 +162,7 @@ ol.log li { color: var(--muted); }
 ol.log li:first-child { color: var(--fg); }
 ol.log .ev { color: var(--accent); }
 ol.log .no { color: var(--warn); }
+ol.log .n { color: var(--faint); }
 .demo-note { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
 
 /* Projects */
@@ -328,7 +329,7 @@ footer > div:last-child { padding-right: 40px; }
 
       <div class="inspect">
         <div class="tabs"><span>StockPanelView.xaml</span></div>
-<pre class="xaml" aria-label="XAML bindings"><span class="ln" data-k="QuantityOnHand">&lt;<span class="t">TextBlock</span> Text="<span class="b">{Binding QuantityOnHand}</span>"/&gt;</span><span class="ln" data-k="IsLowStock">&lt;<span class="t">TextBlock</span> Visibility="<span class="b">{Binding IsLowStock,</span></span><span class="ln" data-k="IsLowStock">    <span class="b">Converter={StaticResource BoolToVisibility}}</span>"/&gt;</span><span class="ln" data-k="Quantity">&lt;<span class="t">TextBox</span> Text="<span class="b">{Binding Quantity,</span></span><span class="ln" data-k="Quantity">    <span class="b">UpdateSourceTrigger=PropertyChanged}</span>"/&gt;</span><span class="ln" data-k="Reason">&lt;<span class="t">TextBox</span> Text="<span class="b">{Binding Reason,</span></span><span class="ln" data-k="Reason">    <span class="b">UpdateSourceTrigger=PropertyChanged}</span>"/&gt;</span><span class="ln" data-k="ReceiveCommand">&lt;<span class="t">Button</span> Content="Receive" Command="<span class="b">{Binding ReceiveCommand}</span>"/&gt;</span><span class="ln" data-k="IssueCommand">&lt;<span class="t">Button</span> Content="Issue" Command="<span class="b">{Binding IssueCommand}</span>"/&gt;</span><span class="ln" data-k="Movements">&lt;<span class="t">DataGrid</span> ItemsSource="<span class="b">{Binding Movements}</span>"/&gt;</span></pre>
+<pre class="xaml" aria-label="XAML bindings"><span class="ln" data-k="QuantityOnHand">&lt;<span class="t">TextBlock</span> Text="<span class="b">{Binding QuantityOnHand}</span>"/&gt;</span><span class="ln" data-k="IsLowStock">&lt;<span class="t">TextBlock</span> Visibility="<span class="b">{Binding IsLowStock,</span></span><span class="ln" data-k="IsLowStock">    <span class="b">Converter={StaticResource BoolToVisibility}}</span>"/&gt;</span><span class="ln" data-k="Quantity">&lt;<span class="t">TextBox</span> Text="<span class="b">{Binding Quantity,</span></span><span class="ln" data-k="Quantity">    <span class="b">UpdateSourceTrigger=PropertyChanged}</span>"/&gt;</span><span class="ln" data-k="Reason">&lt;<span class="t">TextBox</span> Text="<span class="b">{Binding Reason,</span></span><span class="ln" data-k="Reason">    <span class="b">UpdateSourceTrigger=PropertyChanged}</span>"/&gt;</span><span class="ln" data-k="ReceiveCommand">&lt;<span class="t">Button</span> Content="Receive"</span><span class="ln" data-k="ReceiveCommand">    Command="<span class="b">{Binding ReceiveCommand}</span>"/&gt;</span><span class="ln" data-k="IssueCommand">&lt;<span class="t">Button</span> Content="Issue"</span><span class="ln" data-k="IssueCommand">    Command="<span class="b">{Binding IssueCommand}</span>"/&gt;</span><span class="ln" data-k="Movements">&lt;<span class="t">DataGrid</span> ItemsSource="<span class="b">{Binding Movements}</span>"/&gt;</span></pre>
         <div class="log-head"><span class="label">Binding events</span><button type="button" id="reset">Reset</button></div>
         <ol class="log" id="log" aria-live="off"></ol>
       </div>
@@ -560,7 +561,12 @@ footer > div:last-child { padding-right: 40px; }
     });
   }
   function log(html) {
-    var li = document.createElement("li"); li.innerHTML = html;
+    var top = els.log.firstChild;
+    if (top && top.dataset.html === html) {
+      var n = (+top.dataset.n || 1) + 1; top.dataset.n = n;
+      top.innerHTML = html + ' <span class="n">\u00d7' + n + '</span>'; return;
+    }
+    var li = document.createElement("li"); li.innerHTML = html; li.dataset.html = html;
     els.log.insertBefore(li, els.log.firstChild);
     while (els.log.children.length > 40) els.log.removeChild(els.log.lastChild);
   }
