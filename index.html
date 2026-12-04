@@ -415,8 +415,8 @@ footer > div:last-child { padding-right: 40px; }
       <article class="project">
         <span class="label kind">.NET web</span>
         <h3><a href="https://github.com/antonioamartinez/tally" target="_blank" rel="noopener">tally</a></h3>
-        <p>An expense claims app with a JSON API and a server-rendered UI on the same services. Business rules return errors as values, money is stored as integer minor units, and 22 integration tests run against real SQLite and PostgreSQL.</p>
-        <p class="stack">ASP.NET Core · .NET 10 · EF Core · PostgreSQL · SQLite · Docker</p>
+        <p>An expense claims service with a JSON API, a server-rendered UI on the same services, and a separate React client that uses only the public API. Business rules return errors as values with stable codes, concurrent reviews are caught with a concurrency token, and 22 integration tests run against real SQLite and PostgreSQL.</p>
+        <p class="stack">ASP.NET Core · .NET 10 · EF Core · PostgreSQL · SQLite · React · TypeScript · Docker</p>
       </article>
       <article class="project">
         <span class="label kind">Retrieval</span>
@@ -434,8 +434,8 @@ footer > div:last-child { padding-right: 40px; }
         <h3><a href="https://github.com/antonioamartinez/panel" target="_blank" rel="noopener">panel</a></h3>
         <p>A multi-agent pipeline that plans, drafts and judges a cited technical brief. Timeouts, errors, refusals and bad drafts are typed states the graph retries or escalates; a fault-injection suite recovers in 16 of 16 scenarios with no fabricated text in the output.</p>
         <figure class="bars">
-          <figcaption>Flawed drafts let through, of 16 (lower is better)</figcaption>
-          <div class="bar"><span class="name">Word-overlap judge</span><span class="track"><span class="fill" style="--w:31.25%"></span></span><span class="v">5</span></div>
+          <figcaption>Flawed drafts let through, of 18 (lower is better)</figcaption>
+          <div class="bar"><span class="name">Word-overlap judge</span><span class="track"><span class="fill" style="--w:27.8%"></span></span><span class="v">5</span></div>
           <div class="bar mine"><span class="name">Claude judge</span><span class="track"><span class="fill" style="--w:0%"></span></span><span class="v">0</span></div>
         </figure>
         <p class="stack">Python · LangGraph · Claude · Pydantic · pytest · Docker</p>
@@ -445,7 +445,7 @@ footer > div:last-child { padding-right: 40px; }
         <h3><a href="https://github.com/antonioamartinez/errand" target="_blank" rel="noopener">errand</a></h3>
         <p>A browser agent that drives headless Chromium one typed action at a time and only reports success when it can quote proof from the page. A guard keeps it on allowed sites and away from password and card fields.</p>
         <figure class="bars">
-          <figcaption>Tasks passed on the bundled practice sites, of 13 (one evaluation run)</figcaption>
+          <figcaption>Core tasks passed on the bundled practice sites, of 13</figcaption>
           <div class="bar"><span class="name">Keyword baseline</span><span class="track"><span class="fill" style="--w:76.9%"></span></span><span class="v">10</span></div>
           <div class="bar mine"><span class="name">Claude</span><span class="track"><span class="fill" style="--w:100%"></span></span><span class="v">13</span></div>
         </figure>
@@ -459,6 +459,7 @@ footer > div:last-child { padding-right: 40px; }
     <dl class="skills">
       <dt>C#, .NET, WPF, MVVM</dt><dd>Daily at Northrop Grumman and NAVAIR since 2016; stockroom</dd>
       <dt>ASP.NET Core, EF Core, SQL</dt><dd>Query tuning at NAVAIR; tally (PostgreSQL, SQLite)</dd>
+      <dt>TypeScript, React</dt><dd>tally's web client (Vite, Vitest, ESLint)</dd>
       <dt>Python, retrieval, LLM evaluation</dt><dd>docqa, panel and errand; Master's in Data Science</dd>
       <dt>Docker, GitHub Actions, Git</dt><dd>CI on every project above; Docker images for tally, docqa, panel and errand</dd>
       <dt>Agile and Scrum</dt><dd>Scrum Master at Northrop Grumman; led sprints at NAVAIR</dd>
