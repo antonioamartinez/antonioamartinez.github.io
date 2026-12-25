@@ -25,7 +25,7 @@ npm run serve                         # the same static server the tests use, on
 
 The Playwright tests in `tests/site.spec.mjs` cover:
 
-- smoke: the page loads with no script errors or failed requests, the PDF and preview image are served, the page still works with Google Fonts blocked, and there is no sideways scroll on a phone
+- smoke: the page loads with no script errors or failed requests, the PDF and preview image are served, the page still works with Google Fonts blocked and on a throttled slow connection, and there is no sideways scroll on a phone
 - the MVVM demo: command enabling, receive, an over-issue error, validation and the low-stock badge
 - `robots.txt`, `sitemap.xml`, the canonical URL and the JSON-LD block, including that every school, skill and the job title in it also appear on the page
 - axe (WCAG 2.1 A and AA) on the home page in light and dark mode, the 404 page, and the demo's error state

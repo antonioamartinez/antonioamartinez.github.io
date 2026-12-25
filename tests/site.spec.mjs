@@ -46,6 +46,27 @@ test.describe("smoke", () => {
     expect(problems).toEqual([]);
   });
 
+  test("page renders and the demo works on a slow connection", async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "network throttling uses the Chrome DevTools Protocol");
+    test.setTimeout(60_000);
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Network.enable");
+    // Roughly a slow 3G link: 400 ms round trips, 50 KB/s down, 25 KB/s up.
+    await cdp.send("Network.emulateNetworkConditions", {
+      offline: false, latency: 400, downloadThroughput: 50 * 1024, uploadThroughput: 25 * 1024,
+    });
+    // Google Fonts can time out on a link this slow, which the fonts test above covers,
+    // so only script errors and failed same-origin requests count here.
+    const problems = watchPage(page, { console: false });
+    await page.goto("/", { waitUntil: "domcontentloaded", timeout: 20_000 });
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Antonio Martinez", { timeout: 20_000 });
+    await page.locator("#qty").fill("3");
+    await page.locator("#reason").fill("Slow network");
+    await page.locator("#receive").click();
+    await expect(page.locator("#qoh")).toHaveText("17");
+    expect(problems).toEqual([]);
+  });
+
   test("no horizontal scrolling", async ({ page }) => {
     await page.goto("/");
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -145,7 +166,9 @@ test.describe("SEO files", () => {
     await expect(page.locator(".role")).toContainText(ld.jobTitle);
     const text = await page.evaluate(() => document.body.innerText);
     for (const school of ld.alumniOf) expect(text, school.name).toContain(school.name);
-    for (const topic of ld.knowsAbout) expect(text, topic).toContain(topic);
+    const stack = (await page.locator(".titleblock div", { has: page.locator(".label", { hasText: /^Core stack$/ }) }).locator(".val").textContent())
+      .split(",").map((s) => s.trim());
+    for (const topic of ld.knowsAbout) expect(stack, topic).toContain(topic);
     expect(text).toContain(ld.worksFor.name);
   });
 });
@@ -155,6 +178,9 @@ test.describe("accessibility", () => {
     test(`home page has no axe violations (${scheme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
       await page.goto("/");
+      await expect(page.locator("#theme")).toHaveText(scheme === "dark" ? "Light" : "Dark");
+      const bg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--bg").trim());
+      expect(bg).toBe(scheme === "dark" ? "#0d141c" : "#f6f7f4");
       await page.locator(".bars").last().scrollIntoViewIfNeeded();
       const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
       expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
@@ -163,6 +189,8 @@ test.describe("accessibility", () => {
     test(`404 page has no axe violations (${scheme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto("/no-such-page");
+      const bg = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--bg").trim());
+      expect(bg).toBe(scheme === "dark" ? "#0d141c" : "#f6f7f4");
       const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
       expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
     });
