@@ -17,6 +17,26 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Antonio Martinez, Senior Principal Software Engineer, C#/.NET and WPF, Northrop Grumman, Ventura County, CA">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://antonioamartinez.github.io/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Antonio Martinez",
+  "url": "https://antonioamartinez.github.io/",
+  "jobTitle": "Senior Principal Software Engineer",
+  "worksFor": { "@type": "Organization", "name": "Northrop Grumman" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "University of California, Berkeley" },
+    { "@type": "CollegeOrUniversity", "name": "California State University, Northridge" }
+  ],
+  "knowsAbout": ["C#", ".NET", "WPF", "SQL"],
+  "sameAs": [
+    "https://www.linkedin.com/in/antonioamartinez/",
+    "https://github.com/antonioamartinez"
+  ]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23173f66'/%3E%3Cpath d='M6 26V6h20v20z' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='12' font-weight='700' fill='%23fff' text-anchor='middle'%3EAM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -216,6 +236,7 @@ pre.cs span.k { background: var(--hl); }
 .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
 .project { padding: 20px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); position: relative; transition: background-color .15s; }
 .project:hover { background: var(--accent-soft); }
+.project:hover .kind { color: var(--muted); }
 .project.wide { grid-column: span 2; }
 .project h3 a { text-decoration: none; color: var(--fg); }
 .project h3 a::after { content: " \2197"; color: var(--accent); font-size: .85em; }
@@ -350,6 +371,7 @@ footer > div:last-child { padding-right: 40px; }
       <div class="tour-body">
         <div class="tour-text">
           <span class="label" id="tour-count"></span>
+          <!-- [html-validate-disable-next empty-heading -- the tour script fills this in] -->
           <h3 id="tour-title"></h3>
           <p id="tour-copy"></p>
           <div class="tour-try" id="tour-try"><span id="tour-try-text"></span><span class="tour-state" id="tour-state" aria-live="polite"></span></div>
@@ -357,10 +379,11 @@ footer > div:last-child { padding-right: 40px; }
         </div>
         <div class="tour-code">
           <div class="tabs" role="tablist">
-            <button type="button" role="tab" id="tab-src" aria-selected="true"></button>
-            <button type="button" role="tab" id="tab-test" aria-selected="false">StockAdjustmentViewModelTests.cs</button>
+            <!-- [html-validate-disable-next text-content -- the tour script sets the file name] -->
+            <button type="button" role="tab" id="tab-src" aria-selected="true" aria-controls="tour-code"></button>
+            <button type="button" role="tab" id="tab-test" aria-selected="false" aria-controls="tour-code">StockAdjustmentViewModelTests.cs</button>
           </div>
-          <pre class="cs" id="tour-code" aria-label="C# source"></pre>
+          <pre class="cs" id="tour-code" role="tabpanel" tabindex="0" aria-label="C# source"></pre>
         </div>
       </div>
     </div>
@@ -377,11 +400,11 @@ footer > div:last-child { padding-right: 40px; }
           <div class="fields">
             <div class="field">
               <label for="qty">Quantity</label>
-              <input id="qty" inputmode="numeric" autocomplete="off" aria-describedby="qty-err">
+              <input id="qty" type="text" inputmode="numeric" autocomplete="off" aria-describedby="qty-err">
             </div>
             <div class="field">
               <label for="reason">Reason</label>
-              <input id="reason" autocomplete="off" placeholder="e.g. Line 3 build">
+              <input id="reason" type="text" autocomplete="off" placeholder="e.g. Line 3 build">
             </div>
           </div>
           <p class="err" id="qty-err" role="alert"></p>
@@ -398,7 +421,7 @@ footer > div:last-child { padding-right: 40px; }
 
       <div class="inspect">
         <div class="tabs"><span>StockPanelView.xaml</span></div>
-<pre class="xaml" aria-label="XAML bindings"><span class="ln" data-k="QuantityOnHand">&lt;<span class="t">TextBlock</span> Text="<span class="b">{Binding QuantityOnHand}</span>"/&gt;</span><span class="ln" data-k="IsLowStock">&lt;<span class="t">TextBlock</span> Visibility="<span class="b">{Binding IsLowStock,</span></span><span class="ln" data-k="IsLowStock">    <span class="b">Converter={StaticResource BoolToVisibility}}</span>"/&gt;</span><span class="ln" data-k="Quantity">&lt;<span class="t">TextBox</span> Text="<span class="b">{Binding Quantity,</span></span><span class="ln" data-k="Quantity">    <span class="b">UpdateSourceTrigger=PropertyChanged}</span>"/&gt;</span><span class="ln" data-k="Reason">&lt;<span class="t">TextBox</span> Text="<span class="b">{Binding Reason,</span></span><span class="ln" data-k="Reason">    <span class="b">UpdateSourceTrigger=PropertyChanged}</span>"/&gt;</span><span class="ln" data-k="ReceiveCommand">&lt;<span class="t">Button</span> Content="Receive"</span><span class="ln" data-k="ReceiveCommand">    Command="<span class="b">{Binding ReceiveCommand}</span>"/&gt;</span><span class="ln" data-k="IssueCommand">&lt;<span class="t">Button</span> Content="Issue"</span><span class="ln" data-k="IssueCommand">    Command="<span class="b">{Binding IssueCommand}</span>"/&gt;</span><span class="ln" data-k="Movements">&lt;<span class="t">DataGrid</span> ItemsSource="<span class="b">{Binding Movements}</span>"/&gt;</span></pre>
+<pre class="xaml" role="group" tabindex="0" aria-label="XAML bindings"><span class="ln" data-k="QuantityOnHand">&lt;<span class="t">TextBlock</span> Text="<span class="b">{Binding QuantityOnHand}</span>"/&gt;</span><span class="ln" data-k="IsLowStock">&lt;<span class="t">TextBlock</span> Visibility="<span class="b">{Binding IsLowStock,</span></span><span class="ln" data-k="IsLowStock">    <span class="b">Converter={StaticResource BoolToVisibility}}</span>"/&gt;</span><span class="ln" data-k="Quantity">&lt;<span class="t">TextBox</span> Text="<span class="b">{Binding Quantity,</span></span><span class="ln" data-k="Quantity">    <span class="b">UpdateSourceTrigger=PropertyChanged}</span>"/&gt;</span><span class="ln" data-k="Reason">&lt;<span class="t">TextBox</span> Text="<span class="b">{Binding Reason,</span></span><span class="ln" data-k="Reason">    <span class="b">UpdateSourceTrigger=PropertyChanged}</span>"/&gt;</span><span class="ln" data-k="ReceiveCommand">&lt;<span class="t">Button</span> Content="Receive"</span><span class="ln" data-k="ReceiveCommand">    Command="<span class="b">{Binding ReceiveCommand}</span>"/&gt;</span><span class="ln" data-k="IssueCommand">&lt;<span class="t">Button</span> Content="Issue"</span><span class="ln" data-k="IssueCommand">    Command="<span class="b">{Binding IssueCommand}</span>"/&gt;</span><span class="ln" data-k="Movements">&lt;<span class="t">DataGrid</span> ItemsSource="<span class="b">{Binding Movements}</span>"/&gt;</span></pre>
         <div class="log-head"><span class="label">Binding events</span><button type="button" id="reset">Reset</button></div>
         <ol class="log" id="log" aria-live="off"></ol>
       </div>

@@ -1,0 +1,44 @@
+# antonioamartinez.github.io
+
+Source for my resume site at https://antonioamartinez.github.io/.
+
+The site is one hand-written `index.html` with its CSS and JavaScript inline, plus `resume.pdf` and `link-preview.png` (the Open Graph image). There is no build step. GitHub Pages publishes whatever is on `main`.
+
+Other files served with the site:
+
+- `404.html`, which Pages shows for any unknown path
+- `robots.txt` and `sitemap.xml`
+- `_config.yml`, which keeps the files below off the live site (Pages still runs Jekyll on this repo)
+
+## Checks
+
+Everything else in the repo is test tooling. CI (`.github/workflows/ci.yml`) runs it on every pull request and every push to `main`.
+
+```
+npm ci
+npm run lint                          # html-validate on index.html and 404.html
+npx playwright install chromium       # once
+npm test                              # Playwright, desktop and Pixel 7 viewports
+npm run serve                         # the same static server the tests use, on port 4173
+```
+
+The Playwright tests in `tests/site.spec.mjs` cover:
+
+- smoke: the page loads with no script errors or failed requests, the PDF and preview image are served, the page still works with Google Fonts blocked, and there is no sideways scroll on a phone
+- the MVVM demo: command enabling, receive, an over-issue error, validation and the low-stock badge
+- `robots.txt`, `sitemap.xml`, the canonical URL and the JSON-LD block
+- axe (WCAG 2.1 A and AA) on the home page in light and dark mode, the 404 page, and the demo's error state
+- the GitHub links on the page still resolve (LinkedIn blocks automated requests, so it is skipped)
+
+`tests/serve.mjs` answers unknown paths with `404.html` and a 404 status, the way Pages does.
+
+## Rolling back a bad deploy
+
+Pages redeploys from `main` on every push, so a rollback is a revert:
+
+```
+git revert <bad commit>
+git push origin main
+```
+
+For a merged pull request, the Revert button on the PR does the same thing. The "pages build and deployment" run under Actions shows when the old version is live again, usually within a couple of minutes.
