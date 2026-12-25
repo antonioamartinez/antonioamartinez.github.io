@@ -48,7 +48,7 @@ test.describe("smoke", () => {
 
   test("no horizontal scrolling", async ({ page }) => {
     await page.goto("/");
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
@@ -138,6 +138,16 @@ test.describe("SEO files", () => {
     const profileLinks = await page.locator("header .links a[href^='https://']").evaluateAll((as) => as.map((a) => a.href));
     expect(ld.sameAs.sort()).toEqual(profileLinks.sort());
   });
+
+  test("structured data only states what the page shows", async ({ page }) => {
+    await page.goto("/");
+    const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+    await expect(page.locator(".role")).toContainText(ld.jobTitle);
+    const text = await page.evaluate(() => document.body.innerText);
+    for (const school of ld.alumniOf) expect(text, school.name).toContain(school.name);
+    for (const topic of ld.knowsAbout) expect(text, topic).toContain(topic);
+    expect(text).toContain(ld.worksFor.name);
+  });
 });
 
 test.describe("accessibility", () => {
@@ -167,9 +177,11 @@ test.describe("accessibility", () => {
   });
 });
 
+// Makes live requests to github.com, so it is kept out of npm test and the PR
+// gate. Run it with npm run test:links (the weekly links workflow does).
 test.describe("external links", () => {
   // LinkedIn answers automated requests with status 999, so only GitHub links are checked.
-  test("GitHub links resolve", async ({ page, request }) => {
+  test("GitHub links resolve", { tag: "@external" }, async ({ page, request }) => {
     test.skip(test.info().project.name !== "desktop", "checked once");
     await page.goto("/");
     const hrefs = [...new Set(await page.locator("a[href^='https://github.com/']").evaluateAll((as) => as.map((a) => a.href)))];

@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "lint": "html-validate index.html 404.html",
-    "test": "playwright test",
+    "test": "playwright test --grep-invert @external",
+    "test:links": "playwright test --grep @external --project desktop",
     "serve": "node tests/serve.mjs"
   },
   "devDependencies": {

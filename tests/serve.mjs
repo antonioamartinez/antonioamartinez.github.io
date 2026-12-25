@@ -16,7 +16,14 @@ const types = {
 };
 
 createServer(async (req, res) => {
-  let path = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  let path;
+  try {
+    path = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+  } catch {
+    res.writeHead(400, { "Content-Type": types[".txt"] });
+    res.end("Bad request");
+    return;
+  }
   if (path.endsWith("/")) path += "index.html";
   const file = normalize(join(root, path));
   try {

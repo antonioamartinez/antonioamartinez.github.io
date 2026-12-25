@@ -19,6 +19,7 @@ npm ci
 npm run lint                          # html-validate on index.html and 404.html
 npx playwright install chromium       # once
 npm test                              # Playwright, desktop and Pixel 7 viewports
+npm run test:links                    # live check that the GitHub links resolve
 npm run serve                         # the same static server the tests use, on port 4173
 ```
 
@@ -26,9 +27,10 @@ The Playwright tests in `tests/site.spec.mjs` cover:
 
 - smoke: the page loads with no script errors or failed requests, the PDF and preview image are served, the page still works with Google Fonts blocked, and there is no sideways scroll on a phone
 - the MVVM demo: command enabling, receive, an over-issue error, validation and the low-stock badge
-- `robots.txt`, `sitemap.xml`, the canonical URL and the JSON-LD block
+- `robots.txt`, `sitemap.xml`, the canonical URL and the JSON-LD block, including that every school, skill and the job title in it also appear on the page
 - axe (WCAG 2.1 A and AA) on the home page in light and dark mode, the 404 page, and the demo's error state
-- the GitHub links on the page still resolve (LinkedIn blocks automated requests, so it is skipped)
+
+The GitHub link check makes live requests to github.com, so it is left out of `npm test` and the PR checks. `.github/workflows/links.yml` runs it every Monday and from the Actions tab on demand. LinkedIn blocks automated requests, so it is skipped.
 
 `tests/serve.mjs` answers unknown paths with `404.html` and a 404 status, the way Pages does.
 
