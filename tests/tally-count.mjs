@@ -21,7 +21,7 @@ const site = onlyCount(
   "index.html",
 );
 
-const res = await fetch(README_URL);
+const res = await fetch(README_URL, { signal: AbortSignal.timeout(30_000) });
 if (!res.ok) {
   throw new Error(`fetching tally's README failed: HTTP ${res.status}`);
 }

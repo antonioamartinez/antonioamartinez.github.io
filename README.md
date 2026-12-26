@@ -33,7 +33,7 @@ The Playwright tests in `tests/site.spec.mjs` cover:
 
 The GitHub link check makes live requests to github.com, so it is left out of `npm test` and the PR checks. `.github/workflows/links.yml` runs it every Monday and from the Actions tab on demand. LinkedIn blocks automated requests, so it is skipped.
 
-The tally card quotes tally's integration test count, and that number changes in the tally repo. `tests/tally-count.mjs` compares it with tally's README on `main`. `.github/workflows/tally-count.yml` runs it on every pull request and push to `main`, and every day, so a failed daily run means the card needs updating.
+The tally card quotes tally's integration test count, and that number changes in the tally repo. `tests/tally-count.mjs` compares it with tally's README on `main`. `.github/workflows/tally-count.yml` runs it on every pull request and push to `main`, and every day, so a failed daily run usually means the card needs updating. It also fails if tally's README can't be fetched or no longer has exactly one "<n> integration tests" figure.
 
 `tests/serve.mjs` answers unknown paths with `404.html` and a 404 status, the way Pages does.
 
