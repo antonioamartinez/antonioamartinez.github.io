@@ -20,6 +20,7 @@ npm run lint                          # html-validate on index.html and 404.html
 npx playwright install chromium       # once
 npm test                              # Playwright, desktop and Pixel 7 viewports
 npm run test:links                    # live check that the GitHub links resolve
+npm run test:tally-count              # live check that the tally card's test count matches tally's README
 npm run serve                         # the same static server the tests use, on port 4173
 ```
 
@@ -31,6 +32,8 @@ The Playwright tests in `tests/site.spec.mjs` cover:
 - axe (WCAG 2.1 A and AA) on the home page in light and dark mode, the 404 page, and the demo's error state
 
 The GitHub link check makes live requests to github.com, so it is left out of `npm test` and the PR checks. `.github/workflows/links.yml` runs it every Monday and from the Actions tab on demand. LinkedIn blocks automated requests, so it is skipped.
+
+The tally card quotes tally's integration test count, and that number changes in the tally repo. `tests/tally-count.mjs` compares it with tally's README on `main`. `.github/workflows/tally-count.yml` runs it on every pull request and push to `main`, and every day, so a failed daily run usually means the card needs updating. It also fails if tally's README can't be fetched or no longer has exactly one "<n> integration tests" figure.
 
 `tests/serve.mjs` answers unknown paths with `404.html` and a 404 status, the way Pages does.
 

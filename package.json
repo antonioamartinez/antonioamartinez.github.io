@@ -7,6 +7,7 @@
     "lint": "html-validate index.html 404.html",
     "test": "playwright test --grep-invert @external",
     "test:links": "playwright test --grep @external --project desktop",
+    "test:tally-count": "node tests/tally-count.mjs",
     "serve": "node tests/serve.mjs"
   },
   "devDependencies": {
