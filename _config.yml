@@ -1,0 +1,8 @@
+# GitHub Pages builds this repo with Jekyll. Keep the test tooling off the live site.
+exclude:
+  - README.md
+  - package.json
+  - package-lock.json
+  - playwright.config.mjs
+  - tests
+  - node_modules

@@ -1,0 +1,32 @@
+name: Links
+
+# Checks that the GitHub links on the page still resolve. It makes live
+# requests to github.com, so it runs weekly and on demand instead of on
+# every pull request.
+on:
+  schedule:
+    - cron: "17 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: GitHub links resolve
+        run: npm run test:links
